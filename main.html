@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per te ❤️</title>
+    <style>
+        /* Stile Generale e Sfondo */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-color: #f86e73;
+            background-image: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* I Cuori dello sfondo */
+        .heart-bg {
+            position: absolute;
+            bottom: -10vh;
+            background-image: url('foto.png'); 
+    
+    background-size: cover; /* Adatta l'immagine al riquadro */
+    background-position: center; /* Centra l'immagine */
+    border-radius: 50%;
+
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Il Riquadro Centrale */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(27, 1, 21, 0.37);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+            width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Pulsanti */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative; /* Importante per il pulsante che scappa */
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        /* Messaggio Finale */
+        #successMessage {
+            display: none;
+            color: #ff4d6d;
+        }
+        
+        #successMessage h2 {
+            font-size: 2.5rem;
+        }
+        
+        .image-gif {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none; /* Nascosta all'inizio */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="questionSection">
+            <h1>Vuoi passare san valentino con me?</h1>
+
+            <div class="btn-container">
+                <button id="yesBtn">Sì, certo! ❤️</button>
+                <button id="noBtn">No!!!</button>
+            </div>
+        </div>
+
+        <div id="successMessage">
+            <h2>Yeeeeeeeeeeee 🎉</h2>
+            <p>Preparo i bacini allora</p>
+            <img src="giphy.gif" alt="Cute Gif" class="image-gif" style="display:block;">
+        </div>
+    </div>
+
+    <script>
+        // Logica per i cuoricini nello sfondo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            // Posizione casuale
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Grandezza casuale
+            const size = Math.random() * 20 + 100 + 'px';
+            heart.style.width = size;
+            heart.style.height = size;
+            // Durata animazione casuale
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+            
+            document.body.appendChild(heart);
+
+            // Rimuovi il cuore dopo l'animazione per non appesantire il sito
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Crea un cuore ogni 300ms
+        setInterval(createHeart, 300);
+
+        // Logica Pulsanti
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successMessage = document.getElementById('successMessage');
+
+        // Quando clicca SI
+        yesBtn.addEventListener('click', () => {
+            questionSection.style.display = 'none';
+            successMessage.style.display = 'block';
+            createConfetti();
+        });
+
+        // Quando prova a cliccare NO (Desktop: Mouseover, Mobile: Click/Touch)
+        const moveNoButton = () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+            
+            // Per evitare che vada fuori schermo, lo posizioniamo in modo assoluto rispetto alla finestra
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(0, x) + 'px';
+            noBtn.style.top = Math.max(0, y) + 'px';
+        };
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Evita il click reale
+            moveNoButton();
+        });
+
+    </script>
+</body>
+</html>
